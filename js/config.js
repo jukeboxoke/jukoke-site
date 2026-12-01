@@ -8,12 +8,12 @@ window.JUKOKE = {
   winAsset: "Jukoke-Setup.exe",             // file name attached to every release (keep it identical)
   debAsset: "Jukoke-Ubuntu.deb",            // ditto
   pricesUpdated: "October 2026",            // shown on the Pricing page
-  version: "2026.11.29-101",
+  version: "2026.11.30-101",
   released: "November 2026",
   winSize: "213 MB",
   debSize: "66 MB",
-  winSha: "cad644afa30a79950507ff6fe8c104149bdeb23a1444a1a167b650fe35cd7d75",
-  debSha: "90346632b1265596d96624c86f65f2a76b4b3aa287f81481dd9ba8f545dabf14",
+  winSha: "548f7c611394aadf2a84ca3ee52db2cb9f26e80b174d1817fcff11690e269168",
+  debSha: "e2e6cd088d14e6ff5d658ae9119da50597a42aa409036fb53bedbfaeca18a282",
   analyticsId: "dc5cd492-6689-41ce-915e-98ce07a0e882",
   formKey: "0cbaf8a3-ad92-42a1-912c-33efb8d0aaf3"   // Web3Forms access key (public by design); mail goes to the address the key was created for
 };
