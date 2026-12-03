@@ -78,7 +78,7 @@
 <li>Tell guests to scan the guest code, pick a stage name and a 4-digit PIN, and add a song.</li>
 </ol>
 <h3>Windows shows a &ldquo;Windows protected your PC&rdquo; message</h3>
-<p class="narrow">New apps that Windows hasn&rsquo;t seen many times often trigger this screen. Choose <strong>More info</strong>, then <strong>Run anyway</strong>. If you&rsquo;d like to check the file first, compare its SHA-256 value with the one above.</p>
+<p class="narrow">The Windows installer is digitally signed, so Windows shows who published it. A new release can still trigger this screen for a while. Choose <strong>More info</strong>, check that a publisher name is shown instead of &ldquo;Unknown publisher&rdquo;, then choose <strong>Run anyway</strong>. If you&rsquo;d like to check the file first, compare its SHA-256 value with the one above.</p>
 <h3>Checking the download</h3>
 <p class="narrow">On Windows, open PowerShell in the folder with the file and run <code>Get-FileHash .\Jukoke-Setup.exe</code>. On Ubuntu, run <code>sha256sum Jukoke-Ubuntu.deb</code>. The result should match the value shown above.</p>
 <h3>Is it working?</h3>
