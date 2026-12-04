@@ -1,16 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-os="win">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is Jukoke working? – Jukoke</title>
-<meta name="description" content="A quick check after you install Jukoke: start it, join as the MC, and play a song from your own drives and from a guest&rsquo;s phone.">
+<title>Get Jukoke playing: your first song – Jukoke</title>
+<meta name="description" content="A step-by-step guide from a fresh Windows 11 or Ubuntu 24.04 computer to your first song playing in Jukoke, with sound. Choose online songs or your own song files.">
 <link rel="canonical" href="https://jukoke.com/check.html">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta property="og:title" content="Is Jukoke working? – Jukoke">
-<meta property="og:description" content="A quick check after you install Jukoke: start it, join as the MC, and play a song from your own drives and from a guest&rsquo;s phone.">
+<meta property="og:title" content="Get Jukoke playing: your first song – Jukoke">
+<meta property="og:description" content="A step-by-step guide from a fresh Windows 11 or Ubuntu 24.04 computer to your first song playing in Jukoke, with sound. Choose online songs or your own song files.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jukoke.com/img/logo.png">
 <meta property="og:url" content="https://jukoke.com/check.html">
@@ -19,6 +19,114 @@
 <meta name="application-name" content="Jukoke">
 <meta property="og:site_name" content="Jukoke">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.guide{--ink:#ffffff;--muted:#d4e3ff;--line:rgba(255,255,255,.28);--bg:#0b2a85;--soft:rgba(4,14,56,.45);--gold:#ff8a65;--gold-soft:rgba(255,138,101,.16);--blue:#a9d6ff;--blue-soft:rgba(169,214,255,.14);--green:#5fd49a;--red:#ff8a80;--code-bg:rgba(2,8,36,.75);--code-ink:#f1efe6;color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,sans-serif}
+.guide .page{max-width:780px;margin:0;padding:0}
+.guide table{min-width:0;background:transparent}
+.guide .callout{background:var(--gold-soft)}
+.guide .callout.ok{background:rgba(95,212,154,.14)}
+.guide .num,.guide ol.gsteps>li::before{color:#14122a}
+.guide h2{scroll-margin-top:84px}
+.guide .getpdf{margin:6px 0 14px;font-size:.95rem;color:var(--muted)}
+@media print{.guide .getpdf{display:none}}
+.guide, .guide *{box-sizing: border-box;}
+.guide .page{max-width: 780px; margin: 0 auto; padding: 32px 20px 56px;}
+.guide header{border-bottom: 3px solid var(--gold); padding-bottom: 14px; margin-bottom: 22px;}
+.guide header .brand{font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600;}
+.guide h1{font-size: 30px; line-height: 1.2; margin: 6px 0 6px;}
+.guide header p{margin: 0; color: var(--muted);}
+.guide h2{font-size: 21px; margin: 34px 0 10px; display: flex; align-items: center; gap: 10px;}
+.guide h2 .num{flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: #1c1b26;
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700;}
+.guide h3{font-size: 16px; margin: 20px 0 6px;}
+.guide p{margin: 8px 0;}
+.guide ul{margin: 8px 0; padding-left: 22px;}
+.guide code{font: 14px/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; background: var(--soft);
+    border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px;}
+.guide pre{background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 12px 14px; margin: 10px 0;
+    overflow-x: auto; font: 14px/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace;}
+.guide pre code{background: none; border: 0; padding: 0; color: inherit; font-size: inherit;}
+.guide a{color: var(--blue);}
+.guide .callout{border-left: 4px solid var(--gold); background: var(--gold-soft); border-radius: 6px; padding: 10px 14px; margin: 14px 0;}
+.guide .callout.ok{border-color: var(--green); background: color-mix(in srgb, var(--green) 12%, var(--bg));}
+.guide .callout p{margin: 4px 0;}
+.guide figure{margin: 18px 0;}
+.guide figure svg{width: 100%; height: auto; display: block;}
+.guide figcaption{font-size: 13px; color: var(--muted); margin-top: 6px; text-align: center;}
+.guide table{border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 15px;}
+.guide th, .guide td{border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top;}
+.guide td code{overflow-wrap: anywhere; word-break: break-word;}
+.guide td, .guide th{overflow-wrap: anywhere;}
+.guide th{background: var(--soft);}
+.guide ol.gsteps{list-style: none; counter-reset: s; padding: 0; margin: 12px 0;}
+.guide ol.gsteps > li{counter-increment: s; position: relative; padding: 4px 0 14px 46px;}
+.guide ol.gsteps > li::before{content: counter(s); position: absolute; left: 0; top: 2px; width: 32px; height: 32px; border-radius: 50%;
+    background: var(--gold); color: #1c1b26; font-weight: 700; display: flex; align-items: center; justify-content: center;}
+.guide ol.gsteps > li > strong:first-child{display: block; font-size: 16.5px;}
+.guide ol.gsteps p{margin: 3px 0;}
+.guide .pill{display: inline-block; font-size: 12.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px;
+    background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue);}
+.guide footer{margin-top: 36px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted);}
+.guide .start h2{font-size: 32px; display: block; margin: 8px 0 6px;}
+.guide .choices{display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 14px 0 22px;}
+.guide .choice{display: block; text-decoration: none; color: var(--ink); background: var(--gold-soft);
+    border: 2px solid var(--gold); border-radius: 12px; padding: 14px 16px;}
+.guide .choice strong{display: block; font-size: 19px;}
+.guide .choice span{display: block; color: var(--muted); font-size: 14.5px; margin-top: 4px;}
+.guide .choice:hover, .guide .choice:focus-visible{background: var(--gold); color: #1c1b26;}
+.guide .choice:hover span, .guide .choice:focus-visible span{color: #1c1b26;}
+@media (max-width: 560px){.guide .choices{grid-template-columns: 1fr;}
+}
+.guide .os-win, .guide .os-linux{display: revert;}
+:root[data-os="win"] .os-linux, :root[data-os="linux"] .os-win{display: none !important;}
+.guide .oschoices{display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 18px;}
+.guide .os-btn{font: inherit; color: var(--ink); text-align: left; cursor: pointer; background: var(--soft);
+    border: 2px solid var(--line); border-radius: 10px; padding: 8px 14px; min-width: 170px;}
+.guide .os-btn strong{display: block; font-size: 16px;}
+.guide .os-btn span{display: block; color: var(--muted); font-size: 13.5px;}
+.guide .os-btn[aria-pressed="true"]{border-color: var(--ink); background: var(--bg);}
+.guide .os-btn[aria-pressed="true"] strong::before{content: "\2713  ";}
+.guide .os-btn{transition: background-color .15s, border-color .15s;}
+.guide .os-btn:hover, .guide .os-btn:focus-visible{border-color: var(--gold); background: var(--gold); color: #1c1b26;}
+.guide .os-btn:hover span, .guide .os-btn:focus-visible span{color: #1c1b26;}
+@media print{.guide .picker{display: none;}
+}
+.guide .endbar{margin: 30px 0 8px; padding: 14px 16px 2px; border: 2px solid var(--ok, #2f8a57); border-radius: 12px; background: var(--soft);}
+.guide .endbar > p{margin: 0 0 4px;}
+@media print{.guide .endbar{break-inside: avoid;}
+.guide .endbar .choices{display: none;}
+}
+.guide h2[id^="s"]:not(#start-h), .guide h2#problems{margin-top: 64px; padding-top: 30px; border-top: 3px solid var(--line);}
+.guide h2 .num{border-radius: 8px; width: auto; height: 28px; padding: 0 10px; font-size: 13px; letter-spacing: .02em; white-space: nowrap;}
+.guide .path{margin: 36px 0 -12px; padding: 8px 12px; background: var(--soft); border-left: 4px solid var(--gold); border-radius: 6px;}
+@media screen{.guide .h1os{display: none;}
+}
+.guide .visually-hidden{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+.guide .floatnav select{font: inherit; font-size: 14px; font-weight: 600; background: var(--bg); color: var(--ink); border: 2px solid var(--line);
+    border-radius: 999px; padding: 8px 12px; max-width: 280px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25);}
+.js-paged .guide .sec{display: none;}
+.js-paged .guide .sec.active{display: block;}
+@media screen{.js-paged .guide .sec > h2.lead{margin-top: 8px !important; border-top: 0 !important; padding-top: 0 !important;}
+}
+@media print{.js-paged .guide .sec{display: block !important;}
+.guide .autonext{display: none;}
+}
+.guide .floatnav{position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; z-index: 20;}
+.guide .floatnav a, .guide .floatnav button{font: inherit; font-size: 14px; font-weight: 600; background: var(--bg); color: var(--ink);
+    border: 2px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; text-decoration: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,.25);}
+.guide .floatnav a:hover, .guide .floatnav button:hover, .guide .floatnav a:focus-visible, .guide .floatnav button:focus-visible{border-color: var(--gold);}
+@media print{.guide .floatnav{display: none;}
+}
+@page{ size: Letter; margin: 0.6in; }
+@media print{.guide{--bg: #fff; --ink: #1c1b26;}
+.guide .page{max-width: none; padding: 0;}
+.guide h2, .guide h3{break-after: avoid;}
+.guide figure, .guide pre, .guide .callout, .guide ol.gsteps > li, .guide tr, .guide .choice{break-inside: avoid;}
+.guide pre{white-space: pre-wrap;}
+.guide a{color: inherit; text-decoration: none;}
+}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -31,86 +139,492 @@
 <main id="main">
 
 <section class="wrap block page-head">
-<h1>Is Jukoke working?</h1>
-<p class="lead narrow">A quick check after you install, about 10 minutes. It takes you from a fresh Windows 11 computer to a song playing on the party screen. Do it once, before party day, on the computer you will use.</p>
+<h1>Get Jukoke playing: your first song</h1>
+<p class="lead narrow">From a fresh <span class="os-win">Windows 11</span><span class="os-linux">Ubuntu 24.04</span> computer to a song playing in the Jukoke player window, with sound. About 15 minutes for the first song, most of it waiting for first-time setup, and about 5 minutes for each extra check. Do it once, before party day, on the computer you will use.</p>
+<p class="narrow muted">Use the computer&rsquo;s own screen and speakers for this first check. Connecting a TV, a second display or an audio mixer comes later.</p>
 </section>
 
 <section class="wrap block">
-<h2>What you need</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>What</th><th>Needed for</th><th>How to get it</th></tr></thead>
-<tbody><tr><td>The Jukoke installer</td><td>Everything</td><td>The file from the Download page. Windows 11, 64-bit.</td></tr><tr><td>ffmpeg</td><td>Previews and playback</td><td>Nothing to do. It is included in the installer.</td></tr><tr><td>A folder with a few song files</td><td>Both checks</td><td>Any folder on this computer, or on a USB stick. Karaoke videos, for example <code>.mp4</code>.</td></tr><tr><td>A second phone</td><td>The guest check only</td><td>It acts as the guest. It must be on the same Wi-Fi as the computer.</td></tr></tbody>
-</table></div>
-<p class="narrow small muted">Online songs, search and Paste URL need an online song source that you choose, set up and opt in to. Jukoke doesn&rsquo;t include one. The User Guide inside the app explains the steps.</p>
-</section>
+<div class="guide">
+<div class="page">
 
-<section class="wrap block">
-<h2>Start Jukoke</h2>
-<p class="narrow">Click the Jukoke icon in the Start menu or on the Desktop.</p>
-<p class="narrow">A small Jukoke window with a spinner appears at once and shows what Jukoke is doing. The first time you run it after installing, it can take a minute or more before the party screen and the small QR window appear. Wait for it. Later starts are quick.</p>
-<p class="narrow">If Windows asks whether to let Jukoke use the network, allow it on <strong>Private networks</strong>. Your guests&rsquo; phones need that to reach it.</p>
-<p class="narrow">When it is ready you see the party screen with a QR code, and a small window with two QR codes.</p>
-</section>
 
-<section class="wrap block">
-<h2>Join as the MC</h2>
-<ol class="steps">
-<li><h3>Scan the MC code.</h3><p>In the small QR window, scan the MC code with your phone.</p></li>
-<li><h3>Enter the MC password.</h3><p>The starting password is <code>1234</code>. The MC Dashboard opens.</p></li>
-</ol>
-</section>
-
-<section class="wrap block">
-<h2>Check songs on your drives</h2>
-<p class="narrow">Use this if your karaoke files are on this computer or on a drive plugged into it.</p>
-<p class="narrow">You need a folder with a few song files in it, and Jukoke running with you joined as the MC.</p>
-<p class="narrow">It works on every plan.</p>
-<figure class="diagram">
-<div class="diagram-scroll">
-<svg viewBox="0 0 960 130" role="img" aria-labelledby="cd-t cd-d" xmlns="http://www.w3.org/2000/svg"><title id="cd-t">Check songs on your drives at a glance</title><desc id="cd-d">Add the folder, check it is in use, open Add Song, pick a song under Direct Files, and it plays.</desc><defs><marker id="cd-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrow"/></marker></defs><rect class="dg-box hot" x="0" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="16" y="36">1</text><text class="dg-name" x="84.0" y="70" text-anchor="middle">Add the folder</text><text class="dg-sub" x="84.0" y="92" text-anchor="middle">Library Folders</text><path class="dg-line" d="M168 64H196" marker-end="url(#cd-m)"/><rect class="dg-box hot" x="198" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="214" y="36">2</text><text class="dg-name" x="282.0" y="70" text-anchor="middle">Check it is in use</text><text class="dg-sub" x="282.0" y="92" text-anchor="middle">the green dot</text><path class="dg-line" d="M366 64H394" marker-end="url(#cd-m)"/><rect class="dg-box hot" x="396" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="412" y="36">3</text><text class="dg-name" x="480.0" y="70" text-anchor="middle">Pending, +</text><text class="dg-sub" x="480.0" y="92" text-anchor="middle">opens Add Song</text><path class="dg-line" d="M564 64H592" marker-end="url(#cd-m)"/><rect class="dg-box hot" x="594" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="610" y="36">4</text><text class="dg-name" x="678.0" y="70" text-anchor="middle">Direct Files</text><text class="dg-sub" x="678.0" y="92" text-anchor="middle">pick a song</text><path class="dg-line" d="M762 64H790" marker-end="url(#cd-m)"/><rect class="dg-box game" x="792" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="808" y="36">5</text><text class="dg-name" x="876.0" y="70" text-anchor="middle">It plays</text><text class="dg-sub" x="876.0" y="92" text-anchor="middle">on the party screen</text></svg>
+<section class="start" aria-labelledby="start-h">
+<h2 id="start-h">Start here</h2>
+<div class="picker" role="group" aria-label="Your computer">
+<p>Which computer will you use?</p>
+<div class="oschoices">
+  <button type="button" class="os-btn" data-set="win" aria-pressed="true"><strong>Windows 11</strong><span>64-bit</span></button>
+  <button type="button" class="os-btn" data-set="linux" aria-pressed="false"><strong>Linux</strong><span>Ubuntu 24.04, 64-bit</span></button>
 </div>
-<figcaption class="small muted">Check songs on your drives at a glance. The numbered steps below match.</figcaption>
-</figure>
-<ol class="steps">
-<li><h3>Open Library Folders.</h3><p>Tap <strong>🚀 Get Ready</strong> on the Dashboard, tap the <strong>My Collection</strong> tile, then the button that opens the folder list. Or open <strong>Setup</strong>, then <strong>Song Source</strong>, then <strong>Library Folders</strong>.</p></li>
-<li><h3>Add your folder.</h3><p>Tap <strong>+ Add Folder</strong> and pick the folder that holds your songs. Need a new one? Tap <strong>＋📁</strong> in the picker to make it there. The folder appears in the list. The counter at the top, for example <strong>In use 1 / 1</strong>, shows how many folders your plan allows at once. If the folder's switch is off, turn it on. Tap <strong>✓</strong> when done.</p></li>
-<li><h3>Open Add Song.</h3><p>Go to the Dashboard, open <strong>Pending</strong>, then tap the <strong>+</strong> button at the top.</p></li>
-<li><h3>Pick a song under Direct Files.</h3><p>Tap <strong>📁 Direct Files</strong>. You see a list that starts at <strong>Song Library</strong>. Open your folder, then tap a song.</p></li>
-<li><h3>Add it to the queue.</h3><p>Tap <strong>Add to Queue ▶</strong>. If it asks which guest the song is for, pick any. The song starts on the party screen.</p></li>
-</ol>
-<p class="note"><strong>If the song plays on the party screen, songs from your drives work.</strong></p>
-<p class="narrow small muted">Searching your songs by title or artist needs the song catalog, which is a separate setup. The User Guide in the app explains it. Direct Files works without it.</p>
-</section>
-
-<section class="wrap block">
-<h2>Check guests' own files (BYO)</h2>
-<p class="narrow">BYO means Bring Your Own. A guest can browse a folder you share, such as a USB stick they hand you, and add songs from it. They can also upload one video from their phone.</p>
-<p class="narrow">You need a second phone to act as the guest, a folder with a few song files, and Jukoke running with you joined as the MC.</p>
-<p class="narrow">It works on every plan. On Free, each guest can upload one video per party (Lite and Pro have no limit), and the queue holds one song at a time.</p>
-<figure class="diagram">
-<div class="diagram-scroll">
-<svg viewBox="0 0 960 130" role="img" aria-labelledby="ce-t ce-d" xmlns="http://www.w3.org/2000/svg"><title id="ce-t">Check guests&#x27; own files (BYO) at a glance</title><desc id="ce-d">Share a folder as BYO, join as a guest on a second phone, open BYO under More, tick a song and add it, and it plays.</desc><defs><marker id="ce-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="dg-arrow"/></marker></defs><rect class="dg-box hot" x="0" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="16" y="36">1</text><text class="dg-name" x="84.0" y="70" text-anchor="middle">Share a folder</text><text class="dg-sub" x="84.0" y="92" text-anchor="middle">BYO Folders</text><path class="dg-line" d="M168 64H196" marker-end="url(#ce-m)"/><rect class="dg-box hot" x="198" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="214" y="36">2</text><text class="dg-name" x="282.0" y="70" text-anchor="middle">Join as a guest</text><text class="dg-sub" x="282.0" y="92" text-anchor="middle">second phone</text><path class="dg-line" d="M366 64H394" marker-end="url(#ce-m)"/><rect class="dg-box hot" x="396" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="412" y="36">3</text><text class="dg-name" x="480.0" y="70" text-anchor="middle">Open BYO</text><text class="dg-sub" x="480.0" y="92" text-anchor="middle">Add Song, More</text><path class="dg-line" d="M564 64H592" marker-end="url(#ce-m)"/><rect class="dg-box hot" x="594" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="610" y="36">4</text><text class="dg-name" x="678.0" y="70" text-anchor="middle">Browse, add</text><text class="dg-sub" x="678.0" y="92" text-anchor="middle">tick a song</text><path class="dg-line" d="M762 64H790" marker-end="url(#ce-m)"/><rect class="dg-box game" x="792" y="14" width="168" height="100" rx="12"/><text class="dg-label" x="808" y="36">5</text><text class="dg-name" x="876.0" y="70" text-anchor="middle">It plays</text><text class="dg-sub" x="876.0" y="92" text-anchor="middle">on the party screen</text></svg>
 </div>
-<figcaption class="small muted">Check guests' own files (BYO) at a glance. The numbered steps below match.</figcaption>
-</figure>
-<ol class="steps">
-<li><h3>Share a folder.</h3><p>On the MC phone, open <strong>Setup</strong>, then <strong>Song Source</strong>, then <strong>BYO Folders</strong>. You can also tap the <strong>BYO Folders</strong> tile in <strong>Get Ready</strong>. Tap <strong>+ Add Existing</strong> and pick the folder. This list is separate from Library Folders. Tap <strong>✓</strong> when done.</p></li>
-<li><h3>Join as a guest.</h3><p>On the second phone, scan the guest QR code shown on the party screen. Follow the prompts to join. If the MC phone shows a guest waiting for approval, approve them under <strong>Live Guests</strong>, then <strong>Pending Review</strong>.</p></li>
-<li><h3>Check the permission.</h3><p><strong>Allow BYO Access</strong> is ticked for new guests, so there is normally nothing to do. If this guest cannot see BYO in step 4, open them in the <strong>Guest</strong> tab on the MC phone, tap <strong>Permission</strong>, and tick <strong>Allow BYO Access</strong>.</p></li>
-<li><h3>Open BYO on the guest phone.</h3><p>Tap <strong>🔍 Add Song</strong>, then <strong>⋯ More</strong>, then <strong>🎒 BYO</strong>. Under <strong>📚 Browse</strong> you see the folder you shared. Open it and tick a song.</p></li>
-<li><h3>Add it to the queue.</h3><p>Tap <strong>Add to Queue (1)</strong>. The song joins that guest's queue and plays on the party screen when its turn comes.</p></li>
-<li><h3>Optional: try an upload.</h3><p>On the guest phone, under <strong>BYO</strong>, tap <strong>📤 Upload</strong>. Pick the <strong>Destination folder</strong>, choose a video from the phone, and tap <strong>📤 Upload</strong>. When it finishes, the video appears under <strong>Browse</strong>.</p></li>
-</ol>
-<p class="note"><strong>If the song plays, guests can use BYO.</strong></p>
+<p class="getpdf">Prefer paper? Download the guide as a PDF: <a href="jukoke-first-song-windows.pdf">Windows</a> or <a href="jukoke-first-song-linux.pdf">Linux</a>.</p>
+<p>Every setup starts the same way: install Jukoke. After that you choose how to get songs.</p>
+<div class="choices" style="grid-template-columns: 1fr;">
+  <a class="choice" href="#s2"><strong>Install Jukoke</strong><span>Windows and Linux both start here.</span></a>
+</div>
 </section>
+<p>Each check ends with a song playing in the player window. After your first song, try the other checks if you will use them:</p>
+<ul>
+  <li>Online songs (Net Search): <a href="#s1">sections 1 to 5</a>.</li>
+  <li>Paste URL, which also needs the helper: <a href="#s6">section 6</a>.</li>
+  <li>Songs on your drives: <a href="#s7">section 7</a>.</li>
+  <li>Guests&rsquo; own files (BYO): <a href="#s8">section 8</a>.</li>
+</ul>
+<p>Online songs test the most: search, download and playback. If an online song plays, almost everything is working. <a href="#s6">Section 6</a> (Paste URL) and sections <a href="#s7">7</a> and <a href="#s8">8</a> (your own songs) are shorter. They assume Jukoke is installed and started (<a href="#s2">section 2</a>).</p>
 
-<section class="wrap block">
-<h2>If something goes wrong</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>What you see</th><th>What to do</th></tr></thead>
-<tbody><tr><td>Your phone cannot open the MC page</td><td>The phone must be on the same Wi-Fi as the computer. Check that Windows allowed Jukoke on <strong>Private networks</strong> when you first started it.</td></tr><tr><td>The party screen and QR window take a long time to appear</td><td>The first start after an install can take a minute or more. The Jukoke window with the spinner stays up until it is ready. Later starts are quick.</td></tr><tr><td>My folder does not show up, or says it is not in use</td><td>Select the folder in <strong>Library Folders</strong> and tap <strong>● Use for Search</strong>. Your plan limits how many are in use at once. Free allows 1 and Lite allows 3. Stop using one first, or tap <strong>⇄ Switch to this folder</strong>.</td></tr><tr><td><strong>Direct Files</strong> shows no songs</td><td>The folder is not in use, or the drive is not plugged in. Check <strong>Library Folders</strong>. A USB stick must be connected before you open the list.</td></tr><tr><td>The guest does not see <strong>🎒 BYO</strong></td><td>The folder is not listed under <strong>BYO Folders</strong>, or the guest does not have <strong>Allow BYO Access</strong>. Fix either, then ask the guest to reopen <strong>Add Song</strong>.</td></tr><tr><td>The guest sees BYO but the folder is empty</td><td>They can only see folders in the BYO list, not your Library Folders. Add the folder under <strong>BYO Folders</strong>.</td></tr><tr><td>Add to Queue says you have reached the song limit</td><td>On a Free party the queue holds one song at a time. Wait for it to play, or try again.</td></tr><tr><td>An upload is refused</td><td>On Free, each guest gets one upload per party. A file with the same name as one already in the folder is also refused. Rename it and try again.</td></tr></tbody>
-</table></div>
-<p class="narrow">Still stuck? In Jukoke, open <strong>About</strong> and tap <strong>Report an Issue</strong>, or see <a href="support.html">Support</a>.</p>
+<h2 id="s1"><span class="num">Section 1</span>What you need</h2>
+
+<figure>
+<svg viewBox="0 0 720 330" role="img" aria-labelledby="figA-t figA-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <title id="figA-t">How the pieces fit together</title>
+  <desc id="figA-d">Your phone connects over Wi-Fi to Jukoke on the computer. Jukoke shows the player window and plays sound. For online songs, Jukoke asks the Net search helper on the same computer, which fetches songs from the internet.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5d5b70"/>
+    </marker>
+  </defs>
+  <!-- phone -->
+  <rect x="14" y="40" width="150" height="76" rx="12" fill="#f3f2f8" stroke="#8a88a0" stroke-width="2"/>
+  <text x="89" y="73" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1b26">Your phone</text>
+  <text x="89" y="95" text-anchor="middle" font-size="13" fill="#5d5b70">(you, the MC)</text>
+  <!-- Jukoke -->
+  <rect x="270" y="14" width="250" height="150" rx="14" fill="#fff4d1" stroke="#e0a800" stroke-width="2.5"/>
+  <text x="395" y="48" text-anchor="middle" font-size="19" font-weight="700" fill="#1c1b26">Jukoke</text>
+  <text x="395" y="70" text-anchor="middle" font-size="13" fill="#5d5b70">on this computer</text>
+  <rect x="300" y="88" width="190" height="52" rx="8" fill="#ffffff" stroke="#e0a800"/>
+  <text x="395" y="110" text-anchor="middle" font-size="13.5" fill="#1c1b26">Everything it needs</text>
+  <text x="395" y="129" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c1b26">is included</text>
+  <!-- screen -->
+  <rect x="572" y="40" width="134" height="76" rx="12" fill="#f3f2f8" stroke="#8a88a0" stroke-width="2"/>
+  <text x="639" y="73" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1b26">Player window</text>
+  <text x="639" y="95" text-anchor="middle" font-size="13" fill="#5d5b70">and sound</text>
+  <!-- resolver -->
+  <rect x="270" y="222" width="250" height="92" rx="14" fill="#e8f0fb" stroke="#4a78b8" stroke-width="2.5"/>
+  <text x="395" y="254" text-anchor="middle" font-size="18" font-weight="700" fill="#1c1b26">Net search helper</text>
+  <text x="395" y="276" text-anchor="middle" font-size="13" fill="#5d5b70">same computer, address 127.0.0.1:8787</text>
+  <text x="395" y="297" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1c1b26">sets itself up</text>
+  <!-- internet -->
+  <rect x="572" y="230" width="134" height="76" rx="12" fill="#f3f2f8" stroke="#8a88a0" stroke-width="2"/>
+  <text x="639" y="264" text-anchor="middle" font-size="16" font-weight="700" fill="#1c1b26">The internet</text>
+  <text x="639" y="286" text-anchor="middle" font-size="13" fill="#5d5b70">where songs live</text>
+  <!-- arrows -->
+  <line x1="166" y1="78" x2="268" y2="78" stroke="#5d5b70" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="217" y="68" text-anchor="middle" font-size="13" fill="#5d5b70">Wi-Fi</text>
+  <line x1="522" y1="78" x2="570" y2="78" stroke="#5d5b70" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="395" y1="166" x2="395" y2="220" stroke="#5d5b70" stroke-width="2.5" marker-end="url(#arr)"/>
+  <text x="407" y="198" font-size="13" fill="#5d5b70">asks for songs</text>
+  <line x1="522" y1="268" x2="570" y2="268" stroke="#5d5b70" stroke-width="2.5" marker-end="url(#arr)"/>
+  <!-- legend -->
+  <rect x="14" y="236" width="16" height="16" rx="3" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+  <text x="38" y="249" font-size="13" style="fill:var(--ink)">Comes with Jukoke</text>
+  <rect x="14" y="262" width="16" height="16" rx="3" fill="#e8f0fb" stroke="#4a78b8" stroke-width="2"/>
+  <text x="38" y="275" font-size="13" style="fill:var(--ink)">Extra helper, online songs only</text>
+</svg>
+<figcaption>How the pieces fit. Only the blue box needs anything beyond the Jukoke installer.</figcaption>
+</figure>
+
+<table>
+  <thead><tr><th>What</th><th>Needed for</th><th>How to get it</th></tr></thead>
+  <tbody>
+    <tr><td>The Jukoke installer</td><td>Everything</td><td><span class="os-win">The file you were given. Windows 11, 64-bit.</span><span class="os-linux">The <code>.deb</code> file you were given. Ubuntu 24.04, 64-bit.</span></td></tr>
+    <tr><td>The Net search helper</td><td>Online songs and Paste URL</td><td>Free download, see <a href="#s3">section 3</a>. It sets itself up the first time. Provided as is, without support.</td></tr>
+    <tr><td>Internet</td><td>Online songs and Paste URL</td><td>Any normal connection.</td></tr>
+    <tr><td>A folder with a few song files</td><td><a href="#s7">Sections 7 and 8</a></td><td>Any folder on this computer, or on a USB stick. Karaoke videos, for example <code>.mp4</code>.</td></tr>
+    <tr><td>A second phone</td><td><a href="#s8">Section 8</a> only</td><td>It acts as the guest. It must be on the same Wi-Fi as the computer.</td></tr>
+  </tbody>
+</table>
+<p>You can skip the helper and Internet rows if you only play songs from your own drives. Online songs and Paste URL need both.</p>
+
+<h2 id="s2"><span class="num">Section 2</span>Install and start Jukoke</h2>
+<div class="os-win"><p>Double-click the installer file. If Windows shows a &ldquo;Windows protected your PC&rdquo; message, choose <strong>More info</strong>, check that a publisher name is shown instead of &ldquo;Unknown publisher&rdquo;, then choose <strong>Run anyway</strong>. Follow the steps. No administrator password is needed. Then click the Jukoke icon in the Start menu or on the Desktop.</p></div>
+<div class="os-linux"><p>Double-click the <code>.deb</code> file. Ubuntu&rsquo;s Software installer opens. Click <strong>Install</strong> and enter your password. If nothing opens, open a terminal and run this. It assumes the file is in your Downloads folder; otherwise use the file&rsquo;s own location.</p>
+<pre><code>sudo apt install ~/Downloads/Jukoke-Ubuntu.deb</code></pre>
+<p>Then open Jukoke from the application menu.</p></div>
+<p>A small Jukoke window with a spinner appears at once and shows what Jukoke is doing. The first time you run it after installing, it can take a minute or more before the player window and the small QR window appear. Wait for it. Later starts are quick.</p>
+<p class="os-win">If Windows asks whether to let Jukoke use the network, allow it on <strong>Private networks</strong>. Your guests&rsquo; phones need that to reach it.</p>
+<p>When it is ready you see the player window with a QR code, and a small window with two QR codes.</p>
+<p>Up to three windows are open at once:</p>
+<table>
+  <thead><tr><th>Window</th><th>What it is</th></tr></thead>
+  <tbody>
+    <tr><td>The player window</td><td>Shows the songs and plays them. Later, this is the screen your guests see on the TV.</td></tr>
+    <tr><td>The small QR window</td><td>Shows the MC code and the guest code. Use the MC code to join on your phone.</td></tr>
+    <tr><td><span class="os-win">The helper&rsquo;s black window</span><span class="os-linux">The helper&rsquo;s terminal window</span></td><td>Only if you use online songs. Leave it open. It is not part of Jukoke.</td></tr>
+  </tbody>
+</table>
+<p><strong>Next:</strong> do you have karaoke song files on this computer, or on a drive such as a USB stick?</p>
+<div class="choices">
+  <a class="choice" href="#s7"><strong>Yes, I have song files</strong><span>Play a song from your drive. You need nothing else.</span></a>
+  <a class="choice" href="#s3"><strong>No, not yet</strong><span>Use online songs. It needs one extra helper program, which sets itself up.</span></a>
+</div>
+
+<div class="path" id="path-online"><strong>Online songs:</strong> sections 3 to 6. They need the helper. Only using songs from your own drives? Go to <a href="#s7">section 7</a>.</div>
+
+<h2 id="s3"><span class="num">Section 3</span>Get the Net search helper</h2>
+<p>Jukoke has no online song source of its own. Online songs come from a small helper program that you choose to download and run. The sample resolver is a free example of one. It is an external utility, separate from Jukoke, and we use it here only as an example to show how online songs work. It is provided as is, without support.</p>
+<div class="os-win">
+<ol class="gsteps">
+  <li><strong>Open the download page.</strong>
+    <p>In your browser, open <a href="https://github.com/CASpirit1969/sample-resolver/releases/latest">github.com/CASpirit1969/sample-resolver/releases/latest</a>.</p></li>
+  <li><strong>Download the zip file.</strong>
+    <p>Under <strong>Assets</strong>, click the <code>.zip</code> file. It goes to your <strong>Downloads</strong> folder.</p></li>
+  <li><strong>Unzip it.</strong>
+    <p>Right-click the file, choose <strong>Extract All</strong>, and open the new folder. You should see a file called <code>run_resolver.bat</code>.</p></li>
+</ol>
+</div>
+<div class="os-linux">
+<ol class="gsteps">
+  <li><strong>Open the download page.</strong>
+    <p>In your browser, open <a href="https://github.com/CASpirit1969/sample-resolver/releases/latest">github.com/CASpirit1969/sample-resolver/releases/latest</a>.</p></li>
+  <li><strong>Download the zip file.</strong>
+    <p>Under <strong>Assets</strong>, click the <code>.zip</code> file. It goes to your <strong>Downloads</strong> folder.</p></li>
+  <li><strong>Unzip it.</strong>
+    <p>Open <strong>Files</strong>, go to <strong>Downloads</strong>, right-click the zip file, and choose <strong>Extract Here</strong>. Open the new folder. You should see a file called <code>run_resolver.sh</code>. You do not need to change its permissions.</p></li>
+</ol>
+</div>
+<p>That is all you download. You do not install anything else yourself.</p>
+
+<h2 id="s4"><span class="num">Section 4</span>Start the helper</h2>
+<div class="os-win">
+<ol class="gsteps">
+  <li><strong>Start it.</strong>
+    <p>Double-click <code>run_resolver.bat</code>. A black window opens with scrolling text.</p></li>
+  <li><strong>Wait for the first-time setup.</strong>
+    <p>It sets itself up, which takes a few minutes and needs internet. If the computer has no Python, it installs it for you. Later starts take seconds.</p></li>
+  <li><strong>Wait for <code>SELF-TEST OK</code>.</strong>
+    <p>That line means this computer can really fetch a song.</p></li>
+</ol>
+<p>Leave the window open the whole time you use Jukoke, and start it before your party. Closing it stops online songs. To start it again later, double-click <code>run_resolver.bat</code> again. If it says <code>SELF-TEST FAILED</code>, see &ldquo;If something goes wrong&rdquo; below.</p>
+</div>
+<div class="os-linux">
+<ol class="gsteps">
+  <li><strong>Open a terminal in the folder.</strong>
+    <p>In the folder from section 3, right-click an empty spot and choose <strong>Open in Terminal</strong>.</p></li>
+  <li><strong>Start it.</strong>
+    <p>Type <code>sh run_resolver.sh</code> and press Enter. Text starts to scroll.</p></li>
+  <li><strong>Wait for the first-time setup.</strong>
+    <p>It sets itself up, which takes a few minutes and needs internet. Everything goes into a private <code>.venv</code> folder next to the script, and nothing is installed on the computer itself. Ubuntu 24.04 already has the Python it needs. If it says Python 3.10 or newer was not found, run <code>sudo apt install python3 python3-venv</code> and then <code>sh run_resolver.sh</code> again.</p></li>
+  <li><strong>Wait for <code>SELF-TEST OK</code>.</strong>
+    <p>That line means this computer can really fetch a song.</p></li>
+</ol>
+<p>Leave the terminal window open the whole time you use Jukoke, and start it before your party. Closing it, or pressing <strong>Ctrl+C</strong> in it, stops online songs. To start it again later, open a terminal in the same folder and run <code>sh run_resolver.sh</code>. Later starts take seconds. If it says <code>SELF-TEST FAILED</code>, see &ldquo;If something goes wrong&rdquo; below.</p>
+</div>
+
+<h2 id="s5"><span class="num">Section 5</span>Check that online songs work</h2>
+
+<figure>
+<svg viewBox="0 0 720 290" role="img" aria-labelledby="figC-t figC-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <title id="figC-t">The eight checks in order</title>
+  <desc id="figC-d">Join as MC, open Get Ready, test the connection, tap Add Song, search, preview, add to the queue, and the song plays in the player window.</desc>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5d5b70"/>
+    </marker>
+  </defs>
+  <g font-size="14" fill="#1c1b26" text-anchor="middle">
+    <!-- row 1 -->
+    <rect x="10"  y="14" width="152" height="86" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="30" cy="34" r="13" fill="#e0a800"/><text x="30" y="39" font-weight="700">1</text>
+    <text x="92" y="62" font-weight="700">Join as MC</text><text x="92" y="82" font-size="12.5" fill="#5d5b70">scan the MC code</text>
+
+    <rect x="190" y="14" width="152" height="86" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="210" cy="34" r="13" fill="#e0a800"/><text x="210" y="39" font-weight="700">2</text>
+    <text x="272" y="62" font-weight="700">Get Ready</text><text x="272" y="82" font-size="12.5" fill="#5d5b70">Net search, opt in</text>
+
+    <rect x="370" y="14" width="152" height="86" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="390" cy="34" r="13" fill="#e0a800"/><text x="390" y="39" font-weight="700">3</text>
+    <text x="452" y="62" font-weight="700">Test Connection</text><text x="452" y="82" font-size="12.5" fill="#5d5b70">green checks</text>
+
+    <rect x="550" y="14" width="152" height="86" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="570" cy="34" r="13" fill="#e0a800"/><text x="570" y="39" font-weight="700">4</text>
+    <text x="632" y="62" font-weight="700">Add Song</text><text x="632" y="82" font-size="12.5" fill="#5d5b70">on the Dashboard</text>
+
+    <!-- row 2 -->
+    <rect x="10"  y="176" width="152" height="86" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="30" cy="196" r="13" fill="#e0a800"/><text x="30" y="201" font-weight="700">5</text>
+    <text x="92" y="224" font-weight="700">Search</text><text x="92" y="244" font-size="12.5" fill="#5d5b70">a song you know</text>
+
+    <rect x="190" y="176" width="152" height="86" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="210" cy="196" r="13" fill="#e0a800"/><text x="210" y="201" font-weight="700">6</text>
+    <text x="272" y="224" font-weight="700">Preview</text><text x="272" y="244" font-size="12.5" fill="#5d5b70">tap the play arrow</text>
+
+    <rect x="370" y="176" width="152" height="86" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="390" cy="196" r="13" fill="#e0a800"/><text x="390" y="201" font-weight="700">7</text>
+    <text x="452" y="224" font-weight="700">Add to queue</text><text x="452" y="244" font-size="12.5" fill="#5d5b70">stop the preview first</text>
+
+    <rect x="550" y="176" width="152" height="86" rx="12" fill="#e3f4ea" stroke="#2e8b57" stroke-width="2.5"/>
+    <circle cx="570" cy="196" r="13" fill="#2e8b57"/><text x="570" y="201" font-weight="700" fill="#ffffff">8</text>
+    <text x="632" y="224" font-weight="700">It plays</text><text x="632" y="244" font-size="12.5" fill="#5d5b70">in the player window</text>
+  </g>
+  <g stroke="#5d5b70" stroke-width="2.5" fill="none" marker-end="url(#arr2)">
+    <line x1="164" y1="57" x2="188" y2="57"/>
+    <line x1="344" y1="57" x2="368" y2="57"/>
+    <line x1="524" y1="57" x2="548" y2="57"/>
+    <path d="M632 102 L632 138 L86 138 L86 174"/>
+    <line x1="164" y1="219" x2="188" y2="219"/>
+    <line x1="344" y1="219" x2="368" y2="219"/>
+    <line x1="524" y1="219" x2="548" y2="219"/>
+  </g>
+  <text x="360" y="280" text-anchor="middle" font-size="12.5" style="fill:var(--muted)">Steps 1 to 3 prove the connection. Steps 4 to 8 prove a real song plays.</text>
+</svg>
+<figcaption>The check at a glance. The numbered steps below match.</figcaption>
+</figure>
+
+<ol class="gsteps">
+  <li><strong>Join as the MC.</strong>
+    <p>Scan the MC code in the small QR window with your phone. Enter the MC password. The starting password is <code>1234</code>. The MC Dashboard opens.</p></li>
+  <li><strong>Open Get Ready.</strong>
+    <p>Tap <strong>🚀 Get Ready</strong> on the Dashboard. If you do not see it, open <strong>Setup</strong>, then <strong>🚀 Get Ready</strong>.</p>
+    <p>Tap the <strong>Net search</strong> tile, then the button that opens Net Search settings. Tick <strong>Use an external resolver for Net Search</strong>. Under <strong>Resolver URL</strong>, type <code>http://127.0.0.1:8787</code>.</p></li>
+  <li><strong>Test the connection.</strong>
+    <p>Tap <strong>🔌 Test Connection</strong>. Search and Resolve should show a green check. Playlist only says it responded, and that is fine.</p>
+    <p>This proves Jukoke can reach the resolver and the resolver can reach the internet.</p></li>
+  <li><strong>Open Add Song.</strong>
+    <p>Go back to the Dashboard and tap <strong>+ Add Song</strong>. The <strong>Add Song</strong> window opens. (Pending has the same <strong>+ Add Song</strong> button at the top.)</p></li>
+  <li><strong>Search for a song you know.</strong>
+    <p>Type a title and an artist, for example <code>Buble Always on my mind</code>. Results marked with 🌐 come from online.</p></li>
+  <li><strong>Preview it.</strong>
+    <p>Tap the preview button (the play arrow) on a result. If you hear the song, online playback works.</p></li>
+  <li><strong>Add it to the queue.</strong>
+    <p>Stop the preview and close it. Add the song to the queue. Jukoke fetches it first, which takes a moment.</p></li>
+  <li><strong>Watch the player window.</strong>
+    <p>The song starts playing.</p></li>
+</ol>
+<div class="callout ok">
+  <p><strong>If the song plays in the player window, Jukoke is working.</strong></p>
+</div>
+<div class="endbar"><p><strong>&#10003; End of the basic online check.</strong> You can stop here. Paste URL is optional.</p>
+<div class="choices">
+  <a class="choice" href="#s6"><strong>Try Paste URL</strong><span>Add a song from a link.</span></a>
+  <a class="choice" href="#s7"><strong>Songs on my drives</strong><span>Skip online. Use files you already have.</span></a>
+  <a class="choice" href="#problems"><strong>Something went wrong</strong><span>Fixes for common problems.</span></a>
+</div></div>
+
+<h2 id="s6"><span class="num">Section 6</span>Check Paste URL</h2>
+<p>Paste URL adds a song from a link to a karaoke video. It is part of Net Search, so it needs the sample resolver running and Net Search turned on.</p>
+<p>Do <a href="#s3">sections 3 and 4</a> first, then <a href="#s5">section 5</a> steps 1 to 4, if you have not already. Then come back here.</p>
+<figure>
+<svg viewBox="0 0 720 112" role="img" aria-labelledby="figF-t figF-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <title id="figF-t">Check Paste URL at a glance</title>
+  <desc id="figF-d">Copy a link, open Add Song, paste it under Paste URL, tap the arrow, add it to the queue, and it plays.</desc>
+  <defs><marker id="figF-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5d5b70"/></marker></defs>
+  <g font-size="14" fill="#1c1b26" text-anchor="middle">
+    <rect x="0" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="20" cy="28" r="13" fill="#e0a800"/><text x="20" y="33" font-weight="700">1</text>
+    <text x="64.0" y="66" font-weight="700">Copy a link</text><text x="64.0" y="86" font-size="12" fill="#5d5b70">from any browser</text>
+    <rect x="148" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="168" cy="28" r="13" fill="#e0a800"/><text x="168" y="33" font-weight="700">2</text>
+    <text x="212.0" y="66" font-weight="700">Add Song</text><text x="212.0" y="86" font-size="12" fill="#5d5b70">on the Dashboard</text>
+    <rect x="296" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="316" cy="28" r="13" fill="#e0a800"/><text x="316" y="33" font-weight="700">3</text>
+    <text x="360.0" y="66" font-weight="700">Paste URL</text><text x="360.0" y="86" font-size="12" fill="#5d5b70">paste, tap ▶</text>
+    <rect x="444" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="464" cy="28" r="13" fill="#e0a800"/><text x="464" y="33" font-weight="700">4</text>
+    <text x="508.0" y="66" font-weight="700">Add to Queue</text><text x="508.0" y="86" font-size="12" fill="#5d5b70">after it resolves</text>
+    <rect x="592" y="8" width="128" height="92" rx="12" fill="#e3f4ea" stroke="#2e8b57" stroke-width="2.5"/>
+    <circle cx="612" cy="28" r="13" fill="#2e8b57"/><text x="612" y="33" font-weight="700" fill="#ffffff">5</text>
+    <text x="656.0" y="66" font-weight="700">It plays</text><text x="656.0" y="86" font-size="12" fill="#5d5b70">in the player window</text>
+  </g>
+  <g stroke="#5d5b70" stroke-width="2.5" fill="none" marker-end="url(#figF-a)">
+    <line x1="130" y1="54" x2="146" y2="54"/>
+    <line x1="278" y1="54" x2="294" y2="54"/>
+    <line x1="426" y1="54" x2="442" y2="54"/>
+    <line x1="574" y1="54" x2="590" y2="54"/>
+  </g>
+</svg>
+<figcaption>Check Paste URL at a glance. The numbered steps below match.</figcaption>
+</figure>
+<ol class="gsteps">
+  <li><strong>Copy a link.</strong>
+    <p>On any device, open a karaoke video in a browser and copy its address. Send it to the MC phone if you copied it elsewhere.</p></li>
+  <li><strong>Open Add Song.</strong>
+    <p>On the MC phone, tap <strong>+ Add Song</strong> on the Dashboard. Tap <strong>🔗 Paste URL</strong>. If you do not see that button, Net Search is off. Go back to <a href="#s5">section 5</a>, step 3.</p></li>
+  <li><strong>Paste the link.</strong>
+    <p>Paste it into the box. The small <strong>▶</strong> inside the box lights up. Tap it, or press Enter. You see <strong>Resolving…</strong> for a few seconds.</p></li>
+  <li><strong>Add it to the queue.</strong>
+    <p>The song is now selected, with the key and position options below it. Tap <strong>Add to Queue ▶</strong>. Jukoke fetches the song first, which takes a moment.</p></li>
+  <li><strong>Optional: try it as a guest.</strong>
+    <p>On a guest phone, tap <strong>🔍 Add Song</strong>, then <strong>🔗 Paste URL</strong>. Guests need <strong>Allow Net Search</strong>, which is on by default.</p></li>
+</ol>
+<div class="callout ok">
+  <p><strong>If the song plays in the player window, Paste URL works.</strong></p>
+</div>
+
+
+<div class="endbar"><p><strong>&#10003; End of online songs.</strong> Everything below this point is for songs you already have. Skip it if you only use online songs.</p>
+<div class="choices">
+  <a class="choice" href="#s7"><strong>Songs on my drives</strong><span>Continue to the next path.</span></a>
+  <a class="choice" href="#problems"><strong>Something went wrong</strong><span>Fixes for common problems.</span></a>
+</div></div>
+
+<div class="path" id="path-own"><strong>Your own songs:</strong> sections 7 and 8. You do not need the helper for these.</div>
+
+<h2 id="s7"><span class="num">Section 7</span>Check songs on your drives</h2>
+<p>Use this if your karaoke files are on this computer or on a drive plugged into it.</p>
+<p>You need a folder with a few song files in it, and Jukoke running with you joined as the MC (<a href="#s2">section 2</a>, then <a href="#s5">section 5</a> step 1).</p>
+<p>It works on every plan, and it does not need the sample resolver.</p>
+<figure>
+<svg viewBox="0 0 720 112" role="img" aria-labelledby="figD-t figD-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <title id="figD-t">Check songs on your drives at a glance</title>
+  <desc id="figD-d">Open Locations, add the folder, open Add Song, pick a song under Host Files, and it plays.</desc>
+  <defs><marker id="figD-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5d5b70"/></marker></defs>
+  <g font-size="14" fill="#1c1b26" text-anchor="middle">
+    <rect x="0" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="20" cy="28" r="13" fill="#e0a800"/><text x="20" y="33" font-weight="700">1</text>
+    <text x="64.0" y="66" font-weight="700">Open Locations</text><text x="64.0" y="86" font-size="12" fill="#5d5b70">My Collection</text>
+    <rect x="148" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="168" cy="28" r="13" fill="#e0a800"/><text x="168" y="33" font-weight="700">2</text>
+    <text x="212.0" y="66" font-weight="700">Add the folder</text><text x="212.0" y="86" font-size="12" fill="#5d5b70">+ Add Folder</text>
+    <rect x="296" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="316" cy="28" r="13" fill="#e0a800"/><text x="316" y="33" font-weight="700">3</text>
+    <text x="360.0" y="66" font-weight="700">Add Song</text><text x="360.0" y="86" font-size="12" fill="#5d5b70">on the Dashboard</text>
+    <rect x="444" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="464" cy="28" r="13" fill="#e0a800"/><text x="464" y="33" font-weight="700">4</text>
+    <text x="508.0" y="66" font-weight="700">Host Files</text><text x="508.0" y="86" font-size="12" fill="#5d5b70">pick a song</text>
+    <rect x="592" y="8" width="128" height="92" rx="12" fill="#e3f4ea" stroke="#2e8b57" stroke-width="2.5"/>
+    <circle cx="612" cy="28" r="13" fill="#2e8b57"/><text x="612" y="33" font-weight="700" fill="#ffffff">5</text>
+    <text x="656.0" y="66" font-weight="700">It plays</text><text x="656.0" y="86" font-size="12" fill="#5d5b70">in the player window</text>
+  </g>
+  <g stroke="#5d5b70" stroke-width="2.5" fill="none" marker-end="url(#figD-a)">
+    <line x1="130" y1="54" x2="146" y2="54"/>
+    <line x1="278" y1="54" x2="294" y2="54"/>
+    <line x1="426" y1="54" x2="442" y2="54"/>
+    <line x1="574" y1="54" x2="590" y2="54"/>
+  </g>
+</svg>
+<figcaption>Check songs on your drives at a glance. The numbered steps below match.</figcaption>
+</figure>
+<ol class="gsteps">
+  <li><strong>Open Locations.</strong>
+    <p>Tap <strong>🚀 Get Ready</strong> on the Dashboard, tap the <strong>My Collection</strong> tile, then the button that opens the folder list. Or open <strong>Setup</strong>, then <strong>Song Source</strong>, then <strong>My Collection</strong>, then <strong>Locations</strong>.</p></li>
+  <li><strong>Add your folder.</strong>
+    <p>Tap <strong>+ Add Folder</strong> and pick the folder that holds your songs. The folder appears in the list. Tap <strong>✓</strong> when done.</p></li>
+  <li><strong>Open Add Song.</strong>
+    <p>Go to the Dashboard and tap <strong>+ Add Song</strong>.</p></li>
+  <li><strong>Pick a song under Host Files.</strong>
+    <p>Tap <strong>📁 Host Files</strong>. You see a list that starts at <strong>Song Library</strong>. Open your folder, then tap a song.</p></li>
+  <li><strong>Add it to the queue.</strong>
+    <p>Tap <strong>Add to Queue ▶</strong>. If it asks which guest the song is for, pick any. The song starts in the player window.</p></li>
+</ol>
+<div class="callout ok">
+  <p><strong>If the song plays in the player window, songs from your drives work.</strong></p>
+</div>
+<div class="callout">
+  <p>Searching your songs by title or artist needs the song catalog, which is a separate setup. See the User Guide, section 5.4. Host Files works without it.</p>
+</div>
+<div class="callout">
+  <p>Guests cannot browse the folders in Locations. To let guests pick songs from a folder, also add that folder under <strong>BYO Folders</strong>. See <a href="#s8">section 8</a>.</p>
+</div>
+<div class="endbar"><p><strong>&#10003; End of songs on your drives.</strong> Next is optional.</p>
+<div class="choices">
+  <a class="choice" href="#s8"><strong>Guests' own files</strong><span>Let a guest add a song from a phone.</span></a>
+  <a class="choice" href="#s3"><strong>Online songs</strong><span>Needs the Net search helper.</span></a>
+</div></div>
+
+<h2 id="s8"><span class="num">Section 8</span>Check guests' own files (BYO)</h2>
+<p>BYO means Bring Your Own. A guest can browse a folder you share, such as a USB stick they hand you, and add songs from it. They can also upload one video from their phone.</p>
+<p>You need a second phone to act as the guest, a folder with a few song files, and Jukoke running with you joined as the MC.</p>
+<p>It works on every plan. On Free, each guest can upload one video per party, and the queue holds one song at a time.</p>
+<figure>
+<svg viewBox="0 0 720 112" role="img" aria-labelledby="figE-t figE-d" font-family="system-ui, 'Segoe UI', Arial, sans-serif">
+  <title id="figE-t">Check guests&#x27; own files (BYO) at a glance</title>
+  <desc id="figE-d">Share a folder as BYO, join as a guest on a second phone, open BYO under More, tick a song and add it, and it plays.</desc>
+  <defs><marker id="figE-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5d5b70"/></marker></defs>
+  <g font-size="14" fill="#1c1b26" text-anchor="middle">
+    <rect x="0" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="20" cy="28" r="13" fill="#e0a800"/><text x="20" y="33" font-weight="700">1</text>
+    <text x="64.0" y="66" font-weight="700">Share a folder</text><text x="64.0" y="86" font-size="12" fill="#5d5b70">BYO Folders</text>
+    <rect x="148" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="168" cy="28" r="13" fill="#e0a800"/><text x="168" y="33" font-weight="700">2</text>
+    <text x="212.0" y="66" font-weight="700">Join as a guest</text><text x="212.0" y="86" font-size="12" fill="#5d5b70">second phone</text>
+    <rect x="296" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="316" cy="28" r="13" fill="#e0a800"/><text x="316" y="33" font-weight="700">3</text>
+    <text x="360.0" y="66" font-weight="700">Open BYO</text><text x="360.0" y="86" font-size="12" fill="#5d5b70">Add Song, More</text>
+    <rect x="444" y="8" width="128" height="92" rx="12" fill="#fff4d1" stroke="#e0a800" stroke-width="2"/>
+    <circle cx="464" cy="28" r="13" fill="#e0a800"/><text x="464" y="33" font-weight="700">4</text>
+    <text x="508.0" y="66" font-weight="700">Browse, add</text><text x="508.0" y="86" font-size="12" fill="#5d5b70">tick a song</text>
+    <rect x="592" y="8" width="128" height="92" rx="12" fill="#e3f4ea" stroke="#2e8b57" stroke-width="2.5"/>
+    <circle cx="612" cy="28" r="13" fill="#2e8b57"/><text x="612" y="33" font-weight="700" fill="#ffffff">5</text>
+    <text x="656.0" y="66" font-weight="700">It plays</text><text x="656.0" y="86" font-size="12" fill="#5d5b70">in the player window</text>
+  </g>
+  <g stroke="#5d5b70" stroke-width="2.5" fill="none" marker-end="url(#figE-a)">
+    <line x1="130" y1="54" x2="146" y2="54"/>
+    <line x1="278" y1="54" x2="294" y2="54"/>
+    <line x1="426" y1="54" x2="442" y2="54"/>
+    <line x1="574" y1="54" x2="590" y2="54"/>
+  </g>
+</svg>
+<figcaption>Check guests' own files (BYO) at a glance. The numbered steps below match.</figcaption>
+</figure>
+<ol class="gsteps">
+  <li><strong>Share a folder.</strong>
+    <p>On the MC phone, open <strong>Setup</strong>, then <strong>Song Source</strong>, then <strong>BYO Folders</strong>. You can also tap the <strong>BYO Folders</strong> tile in <strong>Get Ready</strong>. Tap <strong>+ Add Folder</strong> and pick the folder. This list is separate from the <strong>Locations</strong> list in My Collection. Tap <strong>✓</strong> when done.</p></li>
+  <li><strong>Join as a guest.</strong>
+    <p>On the second phone, scan the guest QR code shown in the player window. Follow the prompts to join. If the MC phone shows a guest waiting for approval, approve them under <strong>Live Guests</strong>, then <strong>Pending Review</strong>.</p></li>
+  <li><strong>Check the permission.</strong>
+    <p><strong>Allow BYO Access</strong> is ticked for new guests, so there is normally nothing to do. If this guest cannot see BYO in step 4, open the <strong>Guest</strong> tab on the MC phone, tap their name to open their panel, tap <strong>Permission</strong>, and tick <strong>Allow BYO Access</strong>.</p></li>
+  <li><strong>Open BYO on the guest phone.</strong>
+    <p>Tap <strong>🔍 Add Song</strong>, then <strong>⋯ More</strong>, then <strong>🎒 BYO</strong>. Under <strong>📚 Browse</strong> you see the folder you shared. Open it and tick a song.</p></li>
+  <li><strong>Add it to the queue.</strong>
+    <p>Tap <strong>Add to Queue (1)</strong>. The song joins that guest's queue and plays in the player window when its turn comes.</p></li>
+  <li><strong>Optional: try an upload.</strong>
+    <p>On the guest phone, under <strong>BYO</strong>, tap <strong>📤 Upload</strong>. Pick the <strong>Destination folder</strong>, choose a video from the phone, and tap <strong>📤 Upload</strong>. When it finishes, the video appears under <strong>Browse</strong>.</p></li>
+</ol>
+<div class="callout ok">
+  <p><strong>If the song plays, guests can use BYO.</strong></p>
+</div>
+<div class="endbar"><p><strong>&#10003; End of your own songs.</strong> Nothing below this point is part of a setup path.</p>
+<div class="choices">
+  <a class="choice" href="#s3"><strong>Online songs</strong><span>Needs the Net search helper.</span></a>
+  <a class="choice" href="#problems"><strong>Something went wrong</strong><span>Fixes for common problems.</span></a>
+</div></div>
+
+<h2 id="problems"><span class="num">!</span>If something goes wrong</h2>
+<table>
+  <thead><tr><th>What you see</th><th>What to do</th></tr></thead>
+  <tbody>
+    <tr class="os-win"><td>Windows says &ldquo;Windows protected your PC&rdquo; when you run the installer</td><td>Choose <strong>More info</strong>, check that a publisher name is shown instead of &ldquo;Unknown publisher&rdquo;, then choose <strong>Run anyway</strong>.</td></tr>
+    <tr class="os-win"><td><code>run_resolver.bat</code> says it could not install Python</td><td>Install Python 3.12 from <a href="https://www.python.org/downloads/windows/">python.org</a>, tick <strong>Add python.exe to PATH</strong>, then double-click <code>run_resolver.bat</code> again.</td></tr>
+    <tr class="os-linux"><td><code>run_resolver.sh</code> says Python 3.10 or newer was not found</td><td>Run <code>sudo apt install python3 python3-venv</code>, then run <code>sh run_resolver.sh</code> again.</td></tr>
+    <tr class="os-linux"><td><code>run_resolver.sh</code> says it could not create the private environment</td><td>Check that the computer is online, then run <code>sh run_resolver.sh</code> again. If it keeps failing, run <code>sudo apt install python3-venv</code> and try once more.</td></tr>
+    <tr class="os-linux"><td>The terminal says <code>Permission denied</code> when you start the helper</td><td>Start it with <code>sh run_resolver.sh</code>, typed exactly like that. You do not need to change any file settings.</td></tr>
+    <tr><td>The helper says <code>SELF-TEST FAILED</code>, or songs fail while search works</td><td>Close the helper window and start it again (<span class="os-win">double-click <code>run_resolver.bat</code></span><span class="os-linux">run <code>sh run_resolver.sh</code></span>). It updates itself each time it starts. If it still fails, delete the <code>.venv</code> folder next to <span class="os-win"><code>run_resolver.bat</code></span><span class="os-linux"><code>run_resolver.sh</code></span> and start it again. It is rebuilt in a few minutes.</td></tr>
+    <tr><td><strong>Test Connection</strong> fails</td><td>The helper window is not open, or the address is wrong. It must be exactly <code>http://127.0.0.1:8787</code>.</td></tr>
+    <tr><td>Search finds songs but the preview does not play</td><td>Same as the <code>SELF-TEST FAILED</code> row. Some uploads cannot be fetched at all, so try a different version of the song.</td></tr>
+    <tr><td>The preview plays but nothing plays in the player window</td><td>Check the computer&rsquo;s volume and that the right speakers or headphones are chosen. Using a TV or mixer? See the User Guide, &ldquo;Connecting a TV and Sound System&rdquo;.</td></tr>
+    <tr><td>Your phone cannot open the MC page</td><td>The phone must be on the same Wi-Fi as the computer. <span class="os-win">Check that Windows allowed Jukoke on <strong>Private networks</strong> (<a href="#s2">section 2</a>).</span><span class="os-linux">If this computer uses a firewall, check that it is not blocking Jukoke.</span></td></tr>
+    <tr><td>Everything was fine, then songs stopped playing</td><td>Online sites change often. The helper keeps itself up to date, but restart it before every party to be safe.</td></tr>
+    <tr><td>My folder does not show up</td><td>Open <strong>Locations</strong> and check that the folder is in the list. If it is not, tap <strong>+ Add Folder</strong> and add it again.</td></tr>
+    <tr><td><strong>Host Files</strong> shows no songs</td><td>The folder has not been added, or the drive is not plugged in. Check <strong>Locations</strong>. A USB stick must be connected before you open the list.</td></tr>
+    <tr><td>The guest does not see <strong>🎒 BYO</strong></td><td>The folder is not listed under <strong>BYO Folders</strong>, or the guest does not have <strong>Allow BYO Access</strong>. Fix either, then ask the guest to reopen <strong>Add Song</strong>.</td></tr>
+    <tr><td>The guest sees BYO but the folder is empty</td><td>They can only see folders in the BYO list, not your Locations folders. Add the folder under <strong>BYO Folders</strong>.</td></tr>
+    <tr><td>Add to Queue says you have reached the song limit</td><td>On a Free party the queue holds one song at a time. Wait for it to play, or try again.</td></tr>
+    <tr><td>An upload is refused</td><td>On Free, each guest gets one upload per party. A file with the same name as one already in the folder is also refused. Rename it and try again.</td></tr>
+    <tr><td>There is no <strong>🔗 Paste URL</strong> button</td><td>Net Search is off, or the resolver address is empty. Turn it on as in <a href="#s5">section 5</a>, step 3.</td></tr>
+    <tr><td><code>Could not resolve:</code> appears under the box</td><td>The resolver is not running, or the link is not one it can fetch. Check the resolver window, then try a different link.</td></tr>
+    <tr><td>The ▶ in the Paste URL box is dim</td><td>It lights up only after you paste something. Paste the whole link.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout ok helpbox">
+  <p><strong>Still stuck? We want you up and running.</strong> In Jukoke, open <strong>About</strong> and tap <strong>Report an Issue</strong>. Or email <a href="mailto:support@jukoke.com">support@jukoke.com</a>, or use the form on the <a href="https://jukoke.com/support.html">Support page</a>. We will work our best to help you resolve it.</p>
+</div>
+
+<footer>
+  The sample resolver is not part of Jukoke and is provided as is, without support. You decide what you play with it. Make sure your use follows the terms of the sites you use and the copyright laws where you live.
+</footer>
+
+</div>
+<div class="floatnav" aria-label="Page navigation">
+  <label class="visually-hidden" for="nav-topic">Go to topic</label>
+  <select id="nav-topic" hidden></select>
+  <button type="button" id="nav-back" hidden>&larr; Back</button>
+</div>
+
+
+
+</div>
 </section>
 
 </main>
@@ -123,5 +637,111 @@
 </footer>
 <script src="js/config.js"></script>
 <script src="js/site.js"></script>
+
+
+
+
+
+
+<script>
+(function () {
+  function toTop(){var g=document.querySelector('.guide');window.scrollTo(0,Math.max(0,g.getBoundingClientRect().top+window.pageYOffset-80));}
+  var page = document.querySelector('.page'), footer = page.querySelector('footer');
+  var kids = Array.prototype.slice.call(page.children);
+  var ids = ['s1','s2','s3','s4','s5','s6','s7','s8','problems'];
+  var groups = [], cur = { id: 'start-h', nodes: [] }, pending = [];
+  groups.push(cur);
+  kids.forEach(function (n) {
+    if (n === footer || n.classList.contains('floatnav')) return;
+    if (n.tagName === 'H2' && ids.indexOf(n.id) >= 0) {
+      cur = { id: n.id, nodes: pending.concat([n]), h2: n }; pending = []; groups.push(cur); return;
+    }
+    if (n.classList.contains('path')) { pending.push(n); return; }
+    cur.nodes.push(n);
+  });
+  var byId = {}, order = [];
+  groups.forEach(function (g, i) {
+    var w = document.createElement('div'); w.className = 'sec'; w.setAttribute('data-sec', g.id);
+    g.nodes[0].parentNode.insertBefore(w, g.nodes[0]);
+    g.nodes.forEach(function (n) { w.appendChild(n); });
+    if (g.h2) g.h2.className += ' lead';
+    g.el = w; byId[g.id] = g; order.push(g.id);
+  });
+  function label(g) {
+    if (!g.h2) return 'Start here';
+    var num = g.h2.querySelector('.num'), txt = g.h2.lastChild.textContent.trim();
+    return g.id === 'problems' ? txt : num.textContent.trim() + ': ' + txt;
+  }
+  function addNext(id, text, target, sub) {
+    var d = document.createElement('div'); d.className = 'choices autonext';
+    d.innerHTML = '<a class="choice" href="#' + target + '"><strong>' + text + '</strong><span>' + sub + '</span></a>';
+    byId[id].el.appendChild(d);
+  }
+  addNext('s1', 'Next: Install and start Jukoke', 's2', 'Everyone installs first.');
+  addNext('s3', 'Next: Start the helper', 's4', 'One more step before online songs.');
+  addNext('s4', 'Next: Check that online songs work', 's5', 'Search, add and play a song.');
+  addNext('problems', 'Back to Start here', 'start-h', 'Choose another topic.');
+
+  document.documentElement.className += ' js-paged';
+  var sel = document.getElementById('nav-topic'), back = document.getElementById('nav-back'), active = null, depth = 0;
+  order.forEach(function (id) {
+    var o = document.createElement('option'); o.value = id; o.textContent = label(byId[id]); sel.appendChild(o);
+  });
+  sel.hidden = false;
+  function show(id) {
+    if (!byId[id]) id = 'start-h';
+    order.forEach(function (k) { byId[k].el.className = 'sec' + (k === id ? ' active' : ''); });
+    active = id; sel.value = id; back.hidden = depth <= 0;
+  }
+  function secOf(el) { var s = el.closest ? el.closest('.sec') : null; return s ? s.getAttribute('data-sec') : null; }
+  function go(targetId) {
+    var el = document.getElementById(targetId); if (!el) return false;
+    var id = secOf(el); if (!id) return false;
+    try { history.replaceState({ sec: active, d: depth, y: window.pageYOffset }, ''); } catch (e) {}
+    depth += 1; show(id);
+    try { history.pushState({ sec: id, d: depth }, '', '#' + targetId); } catch (e) {}
+    if (el === byId[id].h2 || id === 'start-h' || el.id === 'path-online' || el.id === 'path-own') toTop();
+    else el.scrollIntoView();
+    var f = byId[id].h2 || document.getElementById('start-h');
+    if (f) { f.setAttribute('tabindex', '-1'); try { f.focus({ preventScroll: true }); } catch (e) {} }
+    return true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    if (go(a.getAttribute('href').slice(1))) e.preventDefault();
+  });
+  sel.addEventListener('change', function () { go(sel.value === 'start-h' ? 'start-h' : sel.value); });
+  back.addEventListener('click', function () { history.back(); });
+  window.addEventListener('popstate', function (e) {
+    var s = e.state;
+    if (s && s.sec) { depth = s.d || 0; show(s.sec); window.scrollTo(0, s.y || 0); }
+    else { depth = 0; var el = document.getElementById(location.hash.slice(1)); show((el && secOf(el)) || 'start-h'); toTop(); }
+  });
+  var first = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  show((first && secOf(first)) || 'start-h');
+  try { history.replaceState({ sec: active, d: 0 }, ''); } catch (e) {}
+  if (first && active !== 'start-h') { toTop(); window.addEventListener('load', toTop); setTimeout(toTop, 80); }
+})();
+</script>
+<script>
+(function () {
+  var d = document.documentElement, os = null;
+  try { var q = /[?&]os=(win|linux)/.exec(location.search); if (q) os = q[1]; } catch (e) {}
+  try { if (!os) os = localStorage.getItem('jukoke-note-os'); } catch (e) {}
+  if (!os && /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) os = 'linux';
+  function set(v, save) {
+    d.setAttribute('data-os', v);
+    var b = document.querySelectorAll('[data-set]');
+    for (var i = 0; i < b.length; i++) b[i].setAttribute('aria-pressed', b[i].getAttribute('data-set') === v ? 'true' : 'false');
+    if (save) { try { localStorage.setItem('jukoke-note-os', v); } catch (e) {} }
+  }
+  set(os === 'linux' ? 'linux' : 'win', false);
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('[data-set]') : null;
+    if (t) set(t.getAttribute('data-set'), true);
+  });
+})();
+</script>
 </body>
 </html>
