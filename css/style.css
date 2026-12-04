@@ -51,6 +51,9 @@ nav a[aria-current=page]{background:var(--band);font-weight:700}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin:1.2em 0 .8em}
 .center .cta{justify-content:center}
 .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
+.info-i{display:inline-flex;align-items:center;justify-content:center;width:1.4em;height:1.4em;border:1.5px solid var(--accent);border-radius:50%;font:700 .85rem/1 Georgia,serif;font-style:italic;color:var(--accent);text-decoration:none;vertical-align:middle}
+h2[id]{scroll-margin-top:90px}
+.info-i:hover{background:var(--accent);color:#1a1a1a}
 .btn{transition:background-color .15s,color .15s,border-color .15s}
 .btn:hover{filter:brightness(1.1)}
 .btn.ghost{background:transparent;color:#fff;border-color:#fff}
