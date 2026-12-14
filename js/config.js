@@ -12,8 +12,8 @@ window.JUKOKE = {
   released: "December 2026",
   winSize: "213 MB",
   debSize: "66 MB",
-  winSha: "a06ed464344204122b7e5ab7f618dff72541594a30af6ae11439767c106876e9",
-  debSha: "60d8857e5e8d597022cd9c8d03f40eebd24640fb36130d1350fec2880d0f0153",
+  winSha: "7ecf7a7277cfdf62694dfb86b653901551bcdb8341d6f7653f49cbcb6e457307",
+  debSha: "4a33bc30514c5ba22e343d81fe89e56dd510c74b61fdb22e4fa585b6ebd9f134",
   analyticsId: "dc5cd492-6689-41ce-915e-98ce07a0e882",
   formKey: "0cbaf8a3-ad92-42a1-912c-33efb8d0aaf3"   // Web3Forms access key (public by design); mail goes to the address the key was created for
 };
