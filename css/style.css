@@ -32,6 +32,7 @@ code.break{word-break:break-all}
 .site-header{border-bottom:1px solid var(--line);background:var(--head);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);position:sticky;top:0;z-index:5}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .brand img{border-radius:9px}
+.brand img.zhujue{border-radius:0;height:32px;width:auto;margin-left:-5px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.25rem}
 nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
